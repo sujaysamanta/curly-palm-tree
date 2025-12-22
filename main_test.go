@@ -1,20 +1,46 @@
 package main
 
-import "testing"
+import (
+	"reflect"
+	"sort"
+	"testing"
+	// "golang.org/x/tools/go/expect"
+)
 
-func TestHelloWorld(t *testing.T) {
-	expected := "Hello, World!"
-	actual := HelloWorld()
-
-	if actual != expected {
-		t.Errorf("HelloWorld() = %q, want %q", actual, expected)
-	}
+func sortResult(res [][]int) {
+	sort.Slice(res, func(i, j int) bool {
+		if res[i][0] == res[j][0] {
+			return res[i][1] < res[j][1]
+		}
+		return res[i][0] < res[j][0]
+	})
 }
 
-func TestHelloWorldNotEmpty(t *testing.T) {
-	result := HelloWorld()
+func TestPacificAtlanticExample(t *testing.T) {
+	heights := [][]int{
+		{1, 2, 2, 3, 5},
+		{3, 2, 3, 4, 4},
+		{2, 4, 5, 3, 1},
+		{6, 7, 1, 4, 5},
+		{5, 1, 1, 2, 4},
+	}
 
-	if result == "" {
-		t.Error("HelloWorld() should not return an empty string")
+	expected := [][]int{ // nolint
+		{0, 4},
+		{1, 3},
+		{1, 4},
+		{2, 2},
+		{3, 0},
+		{3, 1},
+		{4, 0},
+	}
+
+	result := pacificAtlantic(heights)
+
+	sortResult(result)
+	sortResult(expected)
+
+	if !reflect.DeepEqual(result, expected) {
+		t.Errorf("Expected %v, got %v", expected, result)
 	}
 }
